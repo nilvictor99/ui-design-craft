@@ -1,0 +1,21 @@
+{
+  "name": "ui-design-craft",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Skills de diseño de UI para agentes: tarjetas de producto, alineación, espaciado, jerarquía, color, tipografía, crítica y posicionamiento.",
+  "keywords": [
+    "agent-skills",
+    "design",
+    "ui",
+    "product-card",
+    "typography",
+    "color",
+    "design-critique"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "validate": "node scripts/validate-skills.mjs",
+    "list": "npx skills add . --list"
+  }
+}
