@@ -1,0 +1,148 @@
+{
+  "$description": "Ejemplo de tokens en formato DTCG (Format Module 2025.10)",
+  "color": {
+    "neutral": {
+      "0": { "$type": "color", "$value": "#ffffff" },
+      "50": { "$type": "color", "$value": "#f8fafc" },
+      "100": { "$type": "color", "$value": "#f1f5f9" },
+      "200": { "$type": "color", "$value": "#e2e8f0" },
+      "500": { "$type": "color", "$value": "#64748b" },
+      "700": { "$type": "color", "$value": "#334155" },
+      "900": { "$type": "color", "$value": "#0f172a" }
+    },
+    "brand": {
+      "500": { "$type": "color", "$value": "#1a56db" },
+      "600": { "$type": "color", "$value": "#1e40af" },
+      "300": { "$type": "color", "$value": "#93c5fd" }
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.neutral.900}",
+        "$description": "Texto principal sobre superficie clara"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$description": "Texto secundario y metadatos"
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Texto sobre superficies oscuras"
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{color.brand.500}",
+        "$description": "Enlaces y acciones de texto"
+      }
+    },
+    "surface": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Fondo de página"
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{color.neutral.50}",
+        "$description": "Tarjetas y contenedores"
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "Zonas hundidas o de agrupación"
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.neutral.200}",
+        "$description": "Borde estándar de componentes"
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$description": "Borde de énfasis o separador fuerte"
+      }
+    },
+    "action": {
+      "primary": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.brand.500}",
+          "$description": "Fondo de la acción primaria"
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.brand.600}",
+          "$description": "Fondo de la acción primaria en hover"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "Texto sobre la acción primaria"
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{color.brand.500}",
+        "$description": "Anillo de foco visible"
+      }
+    }
+  },
+  "space": {
+    "0": { "$type": "dimension", "$value": "0px" },
+    "1": { "$type": "dimension", "$value": "4px" },
+    "2": { "$type": "dimension", "$value": "8px" },
+    "3": { "$type": "dimension", "$value": "12px" },
+    "4": { "$type": "dimension", "$value": "16px" },
+    "5": { "$type": "dimension", "$value": "24px" },
+    "6": { "$type": "dimension", "$value": "32px" },
+    "7": { "$type": "dimension", "$value": "48px" },
+    "8": { "$type": "dimension", "$value": "64px" }
+  },
+  "radius": {
+    "sm": { "$type": "dimension", "$value": "4px" },
+    "control": { "$type": "dimension", "$value": "8px" },
+    "card": { "$type": "dimension", "$value": "12px" },
+    "pill": { "$type": "dimension", "$value": "999px" }
+  },
+  "duration": {
+    "fast": { "$type": "duration", "$value": "120ms" },
+    "base": { "$type": "duration", "$value": "200ms" },
+    "slow": { "$type": "duration", "$value": "320ms" }
+  },
+  "easing": {
+    "standard": { "$type": "cubicBezier", "$value": [0.2, 0, 0, 1] },
+    "exit": { "$type": "cubicBezier", "$value": [0.4, 0, 1, 1] }
+  },
+  "typography": {
+    "body": {
+      "md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Inter, system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": 400,
+          "lineHeight": 1.5,
+          "letterSpacing": "0"
+        }
+      }
+    },
+    "label": {
+      "md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Inter, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": 500,
+          "lineHeight": 1.4,
+          "letterSpacing": "0"
+        }
+      }
+    }
+  }
+}

@@ -12,6 +12,18 @@ Edición curada de las siete guías de `f.txt`, con la misma lógica: **qué est
 6. [Tarjetas y componentes](#6-tarjetas-y-componentes)
 7. [Contenedores, ejes y colmenas de texto](#7-contenedores-ejes-y-colmenas-de-texto)
 8. [Resumen de reglas duras](#8-resumen-de-reglas-duras)
+9. [Accesibilidad WCAG 2.2 AA](#9-accesibilidad-wcag-22-aa)
+10. [Responsive y reflow](#10-responsive-y-reflow)
+11. [Design tokens y temas](#11-design-tokens-y-temas)
+12. [Imágenes y performance](#12-imágenes-y-performance)
+13. [Formularios y validación](#13-formularios-y-validación)
+14. [Navegación y búsqueda](#14-navegación-y-búsqueda)
+15. [Ficha de producto](#15-ficha-de-producto)
+16. [Carrito y checkout](#16-carrito-y-checkout)
+17. [Movimiento y feedback](#17-movimiento-y-feedback)
+18. [Contenido y microcopy](#18-contenido-y-microcopy)
+19. [Investigación y métricas](#19-investigación-y-métricas)
+20. [Estándares de referencia](#20-estándares-de-referencia)
 
 ---
 
@@ -167,6 +179,233 @@ cuotas           ← grupo 2 (gap interno chico)
 
 ---
 
+---
+
+## 9. Accesibilidad WCAG 2.2 AA
+
+**Principio.** La accesibilidad no es una capa final. Es una restricción de diseño: si el flujo principal no se completa con teclado, zoom o lector de pantalla, el diseño no está terminado.
+
+**Línea base.** WCAG 2.2 nivel AA. No prometas conformidad legal sin auditoría completa y pruebas con personas.
+
+**Contraste.** Texto normal ≥ 4.5:1; texto grande (≥ 24 px o ≥ 19 px bold) ≥ 3:1; componentes, bordes y gráficos ≥ 3:1.
+
+**Teclado.** Todo control se alcanza y se opera con Tab, Shift+Tab, Enter, Espacio, flechas y Escape. El orden de foco coincide con el orden visual. No hay trampas.
+
+**Foco.** `:focus-visible` con un anillo que contraste con el fondo y no quede oculto por headers o barras pegajosas. WCAG 2.2 agrega **2.4.11 Focus Not Obscured (Minimum)**: el foco no puede quedar completamente tapado.
+
+**Formularios.** Label visible y asociado; el placeholder no reemplaza al label. Error identificado en texto, asociado al campo y con sugerencia de corrección. Resumen de errores con foco al primero.
+
+**Objetivo táctil.** WCAG 2.2 exige **2.5.8 Target Size (Minimum)**: 24×24 CSS px, con excepciones. Recomendación de producto: 44×44 px.
+
+**Reflow y zoom.** **1.4.10**: contenido a 320 CSS px de ancho (o 256 de alto) sin scroll bidimensional. **1.4.4**: zoom 200 % sin pérdida. **1.4.12**: soporta line-height 1.5×, párrafo 2×, letra 0.12× y palabra 0.16×.
+
+**Nuevos criterios 2.2 relevantes.** 2.4.11 (foco no oculto), 2.5.7 (alternativa a arrastrar), 2.5.8 (tamaño mínimo), 3.2.6 (ayuda consistente), 3.3.7 (no pedir datos dos veces), 3.3.8 (autenticación accesible).
+
+**Movimiento.** `prefers-reduced-motion`; sin parpadeos > 3 por segundo; carruseles pausables.
+
+**Contenido.** `lang="es"`; headings jerárquicos; enlaces descriptivos; `alt` útil; no usar color como único canal.
+
+---
+
+## 10. Responsive y reflow
+
+**Mobile first.** El layout base es el más angosto. Las mejoras se agregan con `min-width`.
+
+**Breakpoints por contenido.** No por catálogo de dispositivos. Si el contenido se rompe a 900 px, ese es el breakpoint.
+
+**Fluido antes que saltos.** `clamp()`, `minmax()`, `auto-fit`, `%` y `fr` resuelven la mayoría de los casos. Container queries para componentes que se reutilizan en distintos anchos.
+
+**Sin anchos ni alturas rígidas.** `max-width` en lugar de `width`; `min-height` en lugar de `height`. `min-width: 0` en hijos de flex/grid con texto.
+
+**Tablas.** Scroll horizontal contenido o patrón de tarjetas en móvil, conservando encabezados para lectores.
+
+**Imágenes.** `srcset` y `sizes`; dimensiones o `aspect-ratio`; no servir 2000 px para un thumb.
+
+**Viewport.** `100dvh`/`100svh` en lugar de `100vh`; `env(safe-area-inset-*)`; sin `user-scalable=no`.
+
+**Pruebas.** 320, 375, 768, 1024, 1440 y 1920 px; zoom 200 % y 400 %; orientación horizontal; texto del sistema grande.
+
+---
+
+## 11. Design tokens y temas
+
+**Tres capas.** Primitiva (valores crudos), semántica (intención), componente (excepción). Los componentes consumen semántica o componente, nunca primitivas.
+
+**Nomenclatura.** `<categoría>.<concepto>.<variante>.<estado>`, en inglés y minúsculas. El nombre dice para qué, no cómo se ve. No incluyas valores en el nombre.
+
+**DTCG.** El Format Module 2025.10 usa `$value`, `$type`, `$description` y alias con llaves (`{color.neutral.900}`). Tipos: color, dimension, fontFamily, fontWeight, duration, cubicBezier, shadow, typography, etc.
+
+**CSS.** Variables semánticas en `:root`; el tema oscuro redefine solo las que cambian. Los componentes usan `var(--color-text-default)`, no hex.
+
+**Gobernanza.** Dueño, SemVer, deprecación con reemplazo, documentación de uso. Buscar hex y px crudos en componentes; las excepciones deben ser deliberadas.
+
+**Antipatrones.** Tokens que describen el valor (`--font-size-16`), duplicar toda la paleta para dark mode, un token por componente, cambiar un token semántico para arreglar un solo componente.
+
+---
+
+## 12. Imágenes y performance
+
+**Core Web Vitals.** LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1, en el percentil 75 de usuarios reales. Lab data ayuda a diagnosticar; field data decide.
+
+**Dimensiones.** `width`/`height` o `aspect-ratio` siempre. Sin dimensiones hay CLS.
+
+**LCP.** La imagen principal no lleva `loading="lazy"`; sí `fetchpriority="high"` y `decoding="sync"` si corresponde. Debe estar en el HTML inicial.
+
+**Responsive.** `srcset`/`sizes`; `<picture>` para arte dirigido; AVIF/WebP con fallback; compresión 70-85 para fotos.
+
+**Alt.** Describe contenido o función. Decorativas `alt=""`. No empieces con “Imagen de…”. No repitas el caption.
+
+**Video.** `controls`, `preload="metadata"`, poster, subtítulos y transcripción. Sin autoplay con sonido.
+
+**Placeholders.** Mantienen la proporción final; skeletons con la misma estructura que el contenido.
+
+---
+
+## 13. Formularios y validación
+
+**Estructura.** Label visible, ayuda, control, error, acción. Una columna en móvil; dos solo para datos cortos relacionados.
+
+**Tipos y autocomplete.** `email`, `tel`, `password`, `one-time-code`; `autocomplete` para nombre, dirección, tarjeta. `inputmode` para el teclado móvil.
+
+**Validación.** Al salir del campo o al enviar. No en cada tecla. No borres lo escrito. Enfocá el primer error.
+
+**Errores.** Qué pasó, por qué y cómo corregir. “Ingresá un correo con formato nombre@dominio.com”, no “Campo inválido”. Asociar con `aria-describedby` y `aria-invalid`.
+
+**Resumen.** Al inicio del formulario, con enlaces a cada campo y foco al enviar.
+
+**Accesibilidad.** `fieldset`/`legend` para grupos; foco visible; mensajes de estado; autofill; tiempo extensible; sin CAPTCHA como primera barrera.
+
+**Autenticación.** 3.3.8: permitir gestores de contraseñas, pegar y códigos de un solo uso; no imponer pruebas cognitivas.
+
+---
+
+## 14. Navegación y búsqueda
+
+**Wayfinding.** La sección actual se marca con texto y `aria-current="page"`. La nav principal se repite en las mismas posiciones.
+
+**Menú móvil.** Botón con label, `aria-expanded`, `aria-controls`; foco atrapado; Escape cierra; el foco vuelve al disparador. No ocultes la nav principal en desktop si hay espacio.
+
+**Breadcrumbs.** Reflejan jerarquía, no historial. El último ítem es texto, no enlace.
+
+**Búsqueda.** Label visible, resultados con conteo y término, estado vacío con alternativas, cambios anunciados con `role="status"`.
+
+**Filtros.** Chips removibles, “Limpiar todo”, conteo actualizado. No apliques cambios sin avisar. En móvil, drawer con cantidad de filtros.
+
+**Tabs.** Solo para secciones relacionadas; patrón ARIA con flechas, `aria-selected` y `tabindex`.
+
+**Paginación.** “Anterior/Siguiente” con texto, página actual con `aria-current`, filtros y orden persistidos en la URL.
+
+---
+
+## 15. Ficha de producto
+
+**Sobre el pliegue.** Nombre, imagen grande, precio con impuestos, disponibilidad, variantes, CTA, envío/devoluciones y confianza.
+
+**Debajo.** Descripción útil, especificaciones, medidas, reviews, preguntas, relacionados, garantía.
+
+**Galería.** Miniaturas, teclado, zoom con botón o foco, `alt` por imagen. No texto crítico en imágenes.
+
+**Variantes.** Controles con nombre; la selección no depende solo del color. Precio e imagen se actualizan. Agotado se explica y ofrece alternativa.
+
+**Confianza.** Reviews con cantidad y fecha; métodos de pago; costos y plazos; garantía. No apiles sellos sin explicación.
+
+**Performance.** La imagen principal es LCP: sin lazy, optimizada. Miniaturas lazy. Sin CLS por reviews.
+
+**Preguntas que debe responder.** Qué es, si me sirve, cuánto cuesta, si está disponible, cuándo llega, si puedo devolverlo, qué dicen otros.
+
+---
+
+## 16. Carrito y checkout
+
+**Carrito.** Ítems editables, subtotal, envío estimado, impuestos, código de descuento discreto, “seguir comprando” y “checkout” con jerarquía. Estado vacío útil.
+
+**Checkout.** Guest checkout; pasos claros; un objetivo por paso; costo total temprano; un CTA primario; errores recuperables; confianza.
+
+**Pasos.** Contacto, envío, pago, revisión, confirmación. Se pueden combinar, pero el orden lógico y el resumen visible se mantienen.
+
+**Pago.** Métodos reconocibles; moneda y total visibles; pegar y autofill permitidos; errores específicos; confirmación antes del cobro; reintento y alternativa.
+
+**Accesibilidad.** Teclado, foco, resumen de errores, campos asociados, total anunciado, timeout extensible, sin gestos obligatorios.
+
+**Medición.** Abandono por paso, errores por campo, tiempo por paso, guest checkout, método de pago. A/B con muestra suficiente.
+
+**Ética.** Sin timers falsos, costos ocultos, registro obligatorio ni presión engañosa.
+
+---
+
+## 17. Movimiento y feedback
+
+**Propósito.** Cada animación explica una relación espacial o causal. Si no explica nada, sobra.
+
+**Timing.** 100-200 ms para feedback; 200-300 ms para transiciones; consistente. `ease-out` para entrada, `ease-in` para salida.
+
+**Feedback.** El botón cambia de estado, se deshabilita y anuncia el resultado. Loading después de ~100-200 ms para evitar parpadeos.
+
+**Loading.** Spinner para acciones cortas; skeleton para contenido estructurado; progress para progreso medible; optimistic UI solo si es reversible.
+
+**Toasts.** `role="status"` para éxito; `role="alert"` para error crítico. No roban foco. No reemplazan errores de campo.
+
+**Reduced motion.** `prefers-reduced-motion` desactiva movimiento no esencial, no el feedback.
+
+**Performance.** Animá `transform` y `opacity`; evitá `width`, `height`, `top`, `left`. Sin `transition: all`.
+
+---
+
+## 18. Contenido y microcopy
+
+**Sentence case.** Mayúscula inicial solo en la primera palabra y nombres propios. Días, meses, idiomas y cargos en minúscula.
+
+**Botones.** Verbo + objeto: “Añadir al carrito”, “Guardar cambios”, “Crear cuenta”. No “Enviar” si se puede ser específico.
+
+**Errores.** Qué pasó + por qué + cómo corregir. Sin culpar. Sin códigos internos.
+
+**Estados vacíos.** Por qué está vacío, qué puede hacer el usuario, acción primaria.
+
+**Números.** Moneda explícita; separadores consistentes; fechas completas cuando hay riesgo; `10 %` con espacio; `3-5 días hábiles`.
+
+**Enlaces.** Texto descriptivo fuera de contexto. No “clic aquí”.
+
+**Tono.** Cercano en onboarding, neutral en producto, directo en error, sobrio en pago, breve en éxito.
+
+**Localización.** Dejá 30-40 % de expansión; no concatenes frases; plurales y género con el sistema de traducción.
+
+---
+
+## 19. Investigación y métricas
+
+**Métodos.** Entrevistas para el por qué; tests de usabilidad para el cómo; encuestas para prevalencia; analítica para comportamiento; A/B para causalidad.
+
+**Test de usabilidad.** 5-8 personas por ronda; tareas reales; no guiar; medir éxito, tiempo, errores y satisfacción; separar observación de interpretación.
+
+**Leading.** Rúbrica, consistencia de tokens, tiempo hasta el precio, errores de formulario, tasa de éxito, CWV.
+
+**Lagging.** Conversión, abandono, ticket, retención, NPS/CSAT. Requieren A/B o comparación con muestra suficiente.
+
+**HEART.** Happiness, Engagement, Adoption, Retention, Task success.
+
+**A/B.** Una hipótesis, una métrica primaria, guardrails, poder calculado, duración mínima, sin cambios a mitad. Reportá efecto e intervalo de confianza.
+
+**Ética.** Consentimiento, datos mínimos, anonimización, no manipular.
+
+---
+
+## 20. Estándares de referencia
+
+| Estándar | Uso | Enlace |
+|---|---|---|
+| WCAG 2.2 AA | Accesibilidad web | https://www.w3.org/TR/WCAG22/ |
+| WAI APG | Patrones ARIA | https://www.w3.org/WAI/ARIA/apg/ |
+| Core Web Vitals | Performance | https://web.dev/articles/vitals |
+| DTCG Format 2025.10 | Design tokens | https://www.w3.org/community/design-tokens/ |
+| HTML Living Standard | Semántica | https://html.spec.whatwg.org/ |
+| CSS | Layout, color, tipografía | https://www.w3.org/Style/CSS/ |
+| ISO 9241-11 | Usabilidad | https://www.iso.org/standard/63500.html |
+| ISO 9241-210 | Diseño centrado en personas | https://www.iso.org/standard/77520.html |
+
+Biblioteca completa con fuentes normativas, investigación y educación: [`docs/biblioteca-fuentes.md`](biblioteca-fuentes.md).
+
+---
+
 ## Extensiones opcionales
 
 Estas no forman parte del texto fuente, pero se recomiendan al implementar:
@@ -175,3 +414,5 @@ Estas no forman parte del texto fuente, pero se recomiendan al implementar:
 - **Foco visible:** el botón de la tarjeta debe conservar un anillo de foco claro.
 - **Números tabulares:** usar `font-variant-numeric: tabular-nums` en precios y cuotas para evitar saltos.
 - **Truncado real:** dos líneas con `-webkit-line-clamp: 2` y altura reservada para que las tarjetas del grid no salten.
+- **Dimensiones de imagen:** `width`/`height` o `aspect-ratio` para evitar CLS.
+- **Reduced motion:** respetar `prefers-reduced-motion` en animaciones no esenciales.

@@ -1,9 +1,9 @@
 {
   "name": "ui-design-craft",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Skills de diseño de UI para agentes: tarjetas de producto, alineación, espaciado, jerarquía, color, tipografía, crítica y posicionamiento.",
+  "description": "Skills de diseño de UI para agentes: tarjetas, alineación, espaciado, jerarquía, color, tipografía, accesibilidad WCAG 2.2 AA, responsive, design tokens, temas, imágenes, formularios, navegación, ficha de producto, checkout, movimiento, contenido, auditoría, posicionamiento y métricas.",
   "keywords": [
     "agent-skills",
     "design",
@@ -11,7 +11,17 @@
     "product-card",
     "typography",
     "color",
-    "design-critique"
+    "accessibility",
+    "wcag",
+    "responsive",
+    "design-tokens",
+    "design-system",
+    "ecommerce",
+    "forms",
+    "checkout",
+    "design-critique",
+    "design-positioning",
+    "ux-research"
   ],
   "license": "MIT",
   "scripts": {

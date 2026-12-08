@@ -1,20 +1,75 @@
-name: validate
+name: Validate Skills
 
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
-  skills:
+  validate:
+    name: Validate skills structure
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '20'
+          cache: 'npm'
 
-      - name: Validate skills
-        run: node scripts/validate-skills.mjs
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run validation
+        run: npm run validate
+
+      - name: List skills
+        run: npx skills add . --list
+
+  check-links:
+    name: Check external links (optional)
+    runs-on: ubuntu-latest
+    if: false  # Set to true to enable external link checking
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install markdown-link-check
+        run: npm install -g markdown-link-check
+
+      - name: Check links in docs
+        run: |
+          find docs -name "*.md" -exec markdown-link-check {} \;
+          find skills -name "*.md" -exec markdown-link-check {} \;
+          markdown-link-check README.md
+
+  spell-check:
+    name: Spell check (optional)
+    runs-on: ubuntu-latest
+    if: false  # Set to true to enable spell checking
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install cspell
+        run: npm install -g cspell
+
+      - name: Run spell check
+        run: |
+          cspell "docs/**/*.md" "skills/**/*.md" "examples/**/*.md" "README.md" "CHANGELOG.md"

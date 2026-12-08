@@ -8,7 +8,7 @@ description: >-
   premium, se ve barato, se ve genérico, diferenciación, conversión.
 metadata:
   author: ui-design-craft
-  version: "1.0.0"
+  version: "2.0.0"
   language: es
 ---
 
@@ -86,6 +86,41 @@ Elegí **un** elemento memorable: una imagen, un titular, un gesto de color, una
 
 **Regla:** no prometas conversión por un rediseño. Prometé claridad, consistencia y una hipótesis medible.
 
+## Framework de posicionamiento
+
+Completá estas seis casillas antes de tocar la UI. Si una queda vacía, el diseño va a improvisar.
+
+| Casilla | Pregunta | Ejemplo |
+|---|---|---|
+| **Categoría** | ¿En qué categoría compite? | “Jabones artesanales de lavanda” |
+| **Audiencia** | ¿Para quién es y qué valora? | “Personas que buscan regalos con historia” |
+| **Promesa** | ¿Qué obtiene en una frase? | “Un ritual de calma que dura” |
+| **Prueba** | ¿Por qué creerlo? | Ingredientes, proceso, reseñas, garantía |
+| **Personalidad** | ¿Cómo habla y se ve? | Cálido, preciso, sin exagerar |
+| **Enemigo** | ¿Contra qué compite? | Producción masiva, fragancias sintéticas |
+
+La UI debe poder señalar al menos tres de estas casillas sin texto. Si solo la promesa está en el eslogan y nada en la interfaz, el posicionamiento es decorativo.
+
+## Investigación de marca
+
+- **5-8 entrevistas** con clientes reales: por qué compran, qué alternativas consideran, qué palabras usan.
+- **Auditoría competitiva:** 5-8 marcas, capturas de home, ficha y checkout; qué señales comparten y cuál es el espacio libre.
+- **Atributos:** pedí al equipo que elija 3 adjetivos y que los traduzca a decisiones concretas.
+- **Prueba de percepción:** mostrá capturas sin logo y preguntá qué marca parece más cara, más confiable o más técnica.
+- **Consistencia:** compará home, listado, ficha, checkout y email; el posicionamiento se rompe en el canal menos cuidado.
+
+## Señales por canal
+
+| Canal | Señal de calidad | Antiseñal |
+|---|---|---|
+| Home | Una idea, un momento fuerte | Hero con todo a la vez |
+| Listado | Comparación fácil, precios claros | Cards que parecen de marcas distintas |
+| Ficha | Respuestas y detalle | Marketing vacío |
+| Checkout | Transparencia y calma | Sorpresas y urgencia falsa |
+| Email | Misma tipografía y tono | Plantilla genérica |
+| Soporte | Lenguaje claro | Respuestas robotizadas |
+
 ## Referencias
 
 - [Worksheet de posicionamiento](references/posicionamiento.md)
+- [Fuentes y estándares](references/fuentes.md)

@@ -8,7 +8,7 @@ description: >-
   Title Case, escala tipográfica.
 metadata:
   author: ui-design-craft
-  version: "1.0.0"
+  version: "2.0.0"
   language: es
 ---
 
@@ -75,6 +75,19 @@ En español, las mayúsculas sostenidas solo van en la primera letra de una fras
 5. **Ajustá pesos** para crear jerarquía sin cambiar de fuente.
 6. **Verificá** en móvil, con nombres largos y precios de distintos dígitos.
 
+## Tipografía fluida y performance
+
+- Escala con `clamp()`: `font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem)`. Nunca por debajo de 16 px en body.
+- Usá `rem` para tamaños y espaciados; el zoom del navegador debe funcionar.
+- `text-wrap: balance` para titulares cortos y `text-wrap: pretty` para párrafos, con fallback natural.
+- `font-display: swap` evita texto invisible; reservá métricas para reducir CLS.
+- Precargá solo la fuente crítica; no descargues 8 pesos si usás 3.
+- Preferí fuentes variables cuando necesites varios pesos.
+- Probá con nombres largos, mayúsculas, acentos, ñ, ¿¡ y precios de 4-6 dígitos.
+- No uses `letter-spacing` negativo en textos pequeños ni `text-align: justify`.
+
 ## Referencias
 
 - [Escala tipográfica y ejemplos](references/escala-tipografica.md)
+- [text-wrap: balance / pretty / stable](references/modern-text-wrap.md)
+- [Fuentes y estándares](references/fuentes.md)

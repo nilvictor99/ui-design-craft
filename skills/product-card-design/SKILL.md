@@ -7,7 +7,7 @@ description: >-
   precio, cuotas, badge, botón de compra.
 metadata:
   author: ui-design-craft
-  version: "1.0.0"
+  version: "2.0.0"
   language: es
 ---
 
@@ -69,6 +69,16 @@ Una tarjeta de producto no es una ficha: es un **anuncio para decidir**. Todo lo
 - CTA con altura mínima táctil (44 px) y `:focus-visible`.
 - En grid, anclá el CTA al fondo para que todas las tarjetas se lean igual.
 
+## Accesibilidad y performance
+
+- **Un solo destino por tarjeta.** No anides un botón dentro de un enlace que cubre toda la card. Enlazá el nombre y dejá el botón como control separado.
+- **Área táctil.** El CTA mide al menos 44×44 px y tiene `:focus-visible`.
+- **Imagen estable.** `width`/`height` o `aspect-ratio` para reservar espacio y evitar CLS.
+- **Carga.** La primera imagen visible puede ser LCP: no la marques `loading="lazy"`. Las de abajo, sí.
+- **Contraste.** El precio y el CTA cumplen AA; el badge no depende solo del color.
+- **Hover no esencial.** La información crítica se ve sin hover; en táctil no existe.
+- **Nombre accesible.** Si usás un ícono en el CTA, agregá texto o `aria-label`.
+
 ## Contrato de salida
 
 - **Diagnóstico:** problemas de contenido, agrupación y jerarquía.
@@ -80,3 +90,4 @@ Una tarjeta de producto no es una ficha: es un **anuncio para decidir**. Todo lo
 
 - [Plantilla HTML/CSS](references/plantilla.md)
 - [Auditoría rápida de tarjeta](references/auditoria-rapida.md)
+- [Fuentes y estándares](references/fuentes.md)

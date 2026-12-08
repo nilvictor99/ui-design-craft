@@ -7,7 +7,7 @@ description: >-
   diseño, revisar UI, revisar pantalla, puntaje de diseño, antes y después.
 metadata:
   author: ui-design-craft
-  version: "1.0.0"
+  version: "2.0.0"
   language: es
 ---
 
@@ -43,6 +43,33 @@ Una auditoría no es una lista de gustos. Es evidencia, severidad y un fix concr
 | Posicionamiento | Contradictorio | Genérico | Idea clara y disciplinada |
 
 **Total:** 0-14. 12-14 listo; 9-11 ajustes; 5-8 rehacer; 0-4 no publicar.
+
+## Gates que bloquean
+
+La rúbrica mide craft, pero hay dos puertas que pueden bloquear aunque el puntaje sea alto:
+
+| Gate | Bloqueante si... |
+|---|---|
+| **Accesibilidad** | El flujo principal no se completa con teclado; contraste < AA; label ausente; foco invisible; error sin explicación; no funciona a 320 px |
+| **Performance** | LCP > 4 s, INP > 500 ms o CLS > 0.25 en field data; imágenes sin dimensiones; lazy en la imagen LCP |
+| **Contenido** | Precio, costo de envío o CTA ausentes o contradictorios |
+| **Legal/confianza** | Cobro sin confirmación; costos ocultos; dark patterns |
+
+Un gate bloqueante se reporta antes que cualquier detalle de pulido.
+
+## Auditoría ampliada
+
+- [ ] Teclado: recorrido completo y foco visible.
+- [ ] Lector de pantalla en el flujo principal.
+- [ ] 320 px y zoom 400 %.
+- [ ] Contraste medido en texto, UI y foco.
+- [ ] Formularios: envío vacío, error y autofill.
+- [ ] Imágenes: dimensiones, `alt` y LCP.
+- [ ] Modo oscuro, si existe.
+- [ ] Estados vacío, cargando y error.
+- [ ] CWV de field data o Lighthouse como diagnóstico.
+
+Detalle: instalá el skill `accessibility-wcag` y usá su checklist WCAG 2.2 AA. No enlaces fuera de la carpeta del skill.
 
 ## Proceso
 
@@ -98,3 +125,4 @@ Antes: X/14 · Después: Y/14
 
 - [Rúbrica detallada](references/rubrica.md)
 - [Reporte de ejemplo](references/reporte-ejemplo.md)
+- [Fuentes y estándares](references/fuentes.md)

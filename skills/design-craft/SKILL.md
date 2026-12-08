@@ -1,82 +1,107 @@
 ---
 name: design-craft
 description: >-
-  Entry point for designing or auditing product UI. Use when a task involves
-  product cards, e-commerce listings, visual hierarchy, spacing, alignment,
-  color, typography, or design quality. Spanish triggers: diseño de producto,
-  tarjeta, listado, jerarquía, espaciado, alineación, tipografía, auditoría de diseño.
+  Entry point for designing, building, or auditing product UI. Use when a task
+  involves product cards, e-commerce flows, layout, hierarchy, spacing,
+  alignment, color, typography, accessibility, responsive behavior, forms,
+  navigation, checkout, motion, content, theming, or design quality. Spanish
+  triggers: diseño de producto, tarjeta, listado, jerarquía, espaciado,
+  alineación, tipografía, accesibilidad, responsive, formulario, checkout,
+  auditoría de diseño.
 metadata:
   author: ui-design-craft
-  version: "1.0.0"
+  version: "2.0.0"
   language: es
 ---
 
 # Design Craft
 
-Punto de entrada para diseñar, construir o auditar interfaces de producto. Aplica una disciplina única: **una base desaturada, un acento escaso, todo alineado a la izquierda y el precio como protagonista**.
+Punto de entrada para diseñar, construir o auditar interfaces de producto. La disciplina central sigue siendo la misma: **una base desaturada, un acento escaso, todo alineado a la izquierda y la decisión principal como protagonista**. La v2 agrega accesibilidad, performance, responsive, tokens, flujos completos y medición.
 
 ## Cuándo usarlo
 
-- El usuario pide mejorar una tarjeta, un listado o una pantalla de producto.
-- Hay que auditar jerarquía, espaciado, alineación, color o tipografía.
-- El resultado se ve "desordenado" o "genérico" y no se sabe por qué.
-- Se necesita una decisión de diseño justificada, no una opinión.
+- El usuario pide mejorar una tarjeta, un listado, una ficha o un checkout.
+- Hay que auditar jerarquía, espaciado, alineación, color, tipografía o accesibilidad.
+- El resultado se ve "desordenado", "genérico" o "barato" y no se sabe por qué.
+- Hay que construir una pantalla completa, no solo un componente.
+- Se necesita una decisión de diseño justificada y verificable, no una opinión.
 
 ## Enrutamiento
 
 | Si el problema es... | Usar |
 |---|---|
 | La tarjeta completa o su contenido | `product-card-design` |
-| Texto centrado, ejes, contenedores | `alignment-and-centering` |
-| Distancias, grupos, escala | `spacing-and-grouping` |
-| El precio no destaca | `visual-hierarchy` |
-| Paleta, saturación, fondos | `color-and-saturation` |
-| Familias, pesos, mayúsculas | `typography-spanish` |
-| Auditoría integral con puntaje | `design-critique` |
-| Calidad percibida y diferenciación | `design-positioning` |
+| Texto centrado, ejes o "colmenas" | `alignment-and-centering` |
+| Distancias arbitrarias o grupos confusos | `spacing-and-grouping` |
+| Nada destaca o el precio no domina | `visual-hierarchy` |
+| Paleta saturada, acento ubicuo o superficies | `color-and-saturation` |
+| Familias, roles, escala o sentence case | `typography-spanish` |
+| Breakpoints, grids, zoom o 320 px | `responsive-layout` |
+| Variables, temas y consistencia | `design-tokens` |
+| Modo oscuro, contraste y toggle | `dark-mode-and-theming` |
+| Imágenes, video, alt y performance visual | `imagery-and-media` |
+| Labels, errores y validación | `forms-and-validation` |
+| Menú, breadcrumbs, búsqueda y filtros | `navigation-and-search` |
+| Ficha de producto completa | `product-detail-page` |
+| Carrito, checkout y confirmación | `cart-and-checkout` |
+| Animaciones, carga y feedback | `motion-and-feedback` |
+| Textos de UI, tono y microcopy | `content-and-microcopy` |
+| WCAG 2.2 AA, teclado, foco o lectores | `accessibility-wcag` |
+| Auditoría integral con severidades | `design-critique` |
+| Calidad percibida y posicionamiento | `design-positioning` |
+| Métricas, research y A/B | `design-research-and-metrics` |
 
-Si no hay skills especializados instalados, aplicá igual las reglas duras de abajo y usá `references/reglas-duras.md`.
+Mapa completo y combinaciones: [Mapa de skills](references/mapa-de-skills.md).
 
 ## Reglas duras
 
-1. **Multilínea a la izquierda.** Nunca centres un texto que pueda partirse en dos líneas.
-2. **Centrado de una línea.** Solo títulos cortos, precios aislados, botones y badges.
-3. **Grupos por proximidad.** Nombre + categoría; precio + cuotas.
-4. **Distancias jerárquicas.** Entre grupos > dentro del grupo; al CTA > entre grupos.
-5. **Precio dominante.** Al menos dos ventajas: tamaño + peso, o tamaño + contraste.
-6. **Letra chica fuera.** Términos, especificaciones y descripciones largas van a la ficha.
-7. **Color por capas.** Base desaturada 60 %, superficies 30 %, acento 10 %.
-8. **Dos tipografías máximo.** La segunda solo para display o logo.
-9. **Sentence case.** En español no se usa Title Case en subtítulos, labels ni botones.
-10. **Tarjeta mínima.** Imagen, nombre (máx. 2 líneas), precio y botón.
+1. Texto multilínea alineado a la izquierda, nunca centrado. Centrado solo para fragmentos de una línea.
+2. Nombre + categoría juntos; precio + cuotas juntos. La distancia entre grupos supera la interna.
+3. El dato principal tiene al menos dos ventajas visuales: tamaño + peso o tamaño + contraste.
+4. La letra chica va fuera de la tarjeta.
+5. Base desaturada 60 %, superficies 30 %, acento 10 %. La superficie se separa por luminosidad, no por saturación.
+6. Máximo dos tipografías; la segunda solo para display. Sentence case en español.
+7. Contraste mínimo AA: 4.5:1 en texto normal, 3:1 en texto grande y componentes.
+8. Todo control se usa con teclado, tiene foco visible y nombre accesible.
+9. Ningún formulario depende del placeholder como label. Todo error se identifica y se explica.
+10. La interfaz funciona a 320 CSS px de ancho, con zoom 400 % y sin scroll horizontal.
+11. Objetivos táctiles de 24×24 CSS px como mínimo; 44×44 recomendado.
+12. Imágenes con dimensiones o `aspect-ratio` para no producir CLS.
+13. Movimiento con propósito, corto y desactivable con `prefers-reduced-motion`.
+14. No prometer conversión sin A/B o una comparación antes/después con muestra suficiente.
 
-## Flujo
+Detalle: [Reglas duras](references/reglas-duras.md).
 
-1. **Identificá la tarea.** ¿Construir, corregir o auditar? ¿Cuál es el dato principal?
-2. **Inventariá.** Listá cada elemento visible y su función. Todo lo que no ayuda a decidir es candidato a salir.
-3. **Agrupá.** Asigná cada elemento a un grupo semántico y definí distancias.
-4. **Jerarquizá.** Asigná tres niveles: primario (precio/CTA), secundario (nombre), terciario (cuotas, categoría).
-5. **Alineá.** Un solo eje izquierdo para el texto; el CTA comparte eje o va a todo el ancho.
-6. **Verificá.** Entrecerrá los ojos y pasá a grises: la jerarquía debe sobrevivir.
-7. **Reportá.** Diagnóstico, cambios concretos y evidencia.
+## Flujo obligatorio
+
+1. **Contexto:** qué vende, quién decide, cuál es la acción principal y qué restricciones hay.
+2. **Inventario:** elementos visibles, funciones, estados y contenido real.
+3. **Diagnóstico:** causa raíz por hallazgo, con evidencia (`archivo:línea`, DOM o captura).
+4. **Enrutamiento:** elegí el skill que ataca la causa, no el síntoma.
+5. **Intervención mínima:** cambio acotado, tokens existentes y patrones del proyecto.
+6. **Verificación:** contraste, teclado, 320 px, zoom, CLS, estados vacíos y error.
+7. **Medición:** puntaje antes/después y, si hay hipótesis de negocio, plan de A/B.
 
 ## Contrato de salida
 
-Cuando audites o rediseñes, devolvé:
+- **Diagnóstico:** 2-4 frases con la causa raíz.
+- **Cambios:** numerados, con la regla y la fuente que los respaldan.
+- **Código:** HTML/CSS/JS o diff del componente, sin dependencias innecesarias.
+- **Verificación:** checks ejecutados, no solo recomendados.
+- **Riesgos:** qué podría romperse y cómo se detecta.
 
-- **Diagnóstico:** qué falla y por qué, en una o dos frases.
-- **Cambios:** lista numerada, cada uno con la regla que lo respalda.
-- **Evidencia:** `archivo:línea`, selector o captura; no impresiones vagas.
-- **Código:** diff o snippet listo para aplicar, sin reescribir toda la app.
-- **Verificación:** qué chequeos pasan después del cambio.
+## Estándares de referencia
 
-## Límites
+- WCAG 2.2 nivel AA para accesibilidad web.
+- Core Web Vitals: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 (percentil 75).
+- Design Tokens Community Group Format Module 2025.10.
+- HTML semántico, CSS moderno y mejoras progresivas.
+- Evidencia de usabilidad de NN/g, Baymard, GOV.UK, USWDS y WebAIM.
 
-- No inventes métricas ni atribuyas conversión sin datos.
-- No cambies la identidad de marca sin pedir permiso; aplicá las reglas dentro de la paleta y tipografía existentes.
-- Si una excepción está justificada por la marca, documentala y no la presentes como regla general.
+Biblioteca completa: [Fuentes](references/fuentes.md).
 
 ## Referencias
 
 - [Mapa de skills](references/mapa-de-skills.md)
-- [Reglas duras verificables](references/reglas-duras.md)
+- [Reglas duras](references/reglas-duras.md)
+- [Fuentes y estándares](references/fuentes.md)

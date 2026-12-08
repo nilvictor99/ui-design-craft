@@ -8,7 +8,7 @@ description: >-
   superficies, 60-30-10.
 metadata:
   author: ui-design-craft
-  version: "1.0.0"
+  version: "2.0.0"
   language: es
 ---
 
@@ -78,6 +78,30 @@ Si el acento ocupa más, deja de señalar importancia. Si el acento aparece en t
 - No uses color como único portador de información: sumá texto o ícono.
 - El foco visible debe tener contraste suficiente con el fondo.
 
+## Contraste y espacios de color
+
+- Medí contraste real; no estimes "a ojo". Texto normal 4.5:1, grande 3:1, UI 3:1.
+- Para generar escalas perceptuales, `oklch()` es más predecible que HSL: la luminosidad no salta al cambiar el tono.
+- No uses APCA como reemplazo de WCAG 2.2 AA; es un modelo exploratorio y no es el estándar exigido.
+- Revisá los estados `hover`, `focus`, `active`, `disabled` y `visited`; no solo el default.
+- El foco necesita contraste con la superficie y con el elemento.
+- En dark mode, subí la luminosidad del acento y bajá la saturación si "brilla".
+- No uses color como único indicador de error, selección o disponibilidad.
+
+## CSS moderno (extensión 2026)
+
+- **OKLCH**: espacio perceptual para escalas coherentes y dark mode por cambio de L solamente.
+- **color-mix()**: estados (hover, focus, disabled) derivados declarativamente del acento.
+- **Relative Color Syntax**: variantes (muted, hover, active) desde una sola fuente de verdad.
+- **Display-P3 / color-gamut**: acentos más vívidos en pantallas modernas con fallback sRGB.
+- **forced-colors / prefers-contrast**: compatibilidad obligatoria con modos de alto contraste del sistema.
+
 ## Referencias
 
 - [Paleta y recetas](references/paleta.md)
+- [OKLCH: espacio perceptual](references/oklch-guide.md)
+- [color-mix(): mezclas declarativas](references/color-mix.md)
+- [Relative Color Syntax](references/relative-colors.md)
+- [Gamut amplio (P3)](references/gamut-p3.md)
+- [Forced Colors / High Contrast](references/forced-colors.md)
+- [Fuentes y estándares](references/fuentes.md)

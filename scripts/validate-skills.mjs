@@ -177,7 +177,7 @@ for (const dirName of listDirs(SKILLS_DIR)) {
     if (!metadata[key]) warnings.push(`${dirName}: metadata.${key} ausente`);
   }
 
-  if (lineCount > 180) warnings.push(`${dirName}: SKILL.md largo (${lineCount} líneas)`);
+  if (lineCount > 150) warnings.push(`${dirName}: SKILL.md largo (${lineCount} líneas, máx 150)`);
 
   checkLinks(dirName, skillDir, markdown, seen);
   checkReferenceUsage(dirName, skillDir, seen);
@@ -201,9 +201,28 @@ if (existsSync(readmePath)) {
   warnings.push("Falta README.md en la raíz");
 }
 
-for (const required of ["docs/guia-completa.md", "docs/plan-proyecto.md", "examples/tarjeta-antes-despues.html"]) {
-  if (!existsSync(join(ROOT, required))) warnings.push(`Falta ${required}`);
-}
+for (const required of [
+    "docs/guia-completa.md",
+    "docs/plan-proyecto.md",
+    "docs/checklist-imprimible.md",
+    "docs/biblioteca-fuentes.md",
+    "docs/estandares-actuales.md",
+    "docs/madurez-y-medicion.md",
+    "docs/glosario.md",
+    "docs/fuente.md",
+    "examples/tarjeta-antes-despues.html",
+    "examples/formulario-accesible.html",
+    "examples/tokens-ejemplo.json"
+  ]) {
+    if (!existsSync(join(ROOT, required))) warnings.push(`Falta ${required}`);
+  }
+
+  for (const dirName of listDirs(SKILLS_DIR)) {
+    const fuentesPath = join(SKILLS_DIR, dirName, "references", "fuentes.md");
+    if (!existsSync(fuentesPath)) {
+      warnings.push(`${dirName}: falta references/fuentes.md`);
+    }
+  }
 
 console.log("");
 console.log("UI Design Craft — validación de skills");

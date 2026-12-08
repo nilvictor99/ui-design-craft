@@ -7,7 +7,7 @@ description: >-
   precio, peso tipográfico, contraste, orden de lectura, nada destaca.
 metadata:
   author: ui-design-craft
-  version: "1.0.0"
+  version: "2.0.0"
   language: es
 ---
 
@@ -75,6 +75,16 @@ Si todo pesa lo mismo, nada importa. La jerarquía se construye con tres herrami
 5. **Eliminá** cualquier elemento que no cambie la decisión.
 6. **Verificá** con las cuatro pruebas.
 
+## Jerarquía y accesibilidad
+
+- La jerarquía no puede depender solo del color: sumá tamaño, peso, posición o texto.
+- El elemento protagonista debe cumplir contraste AA; si es un precio, no lo pongas en gris claro.
+- El foco visible también es jerarquía: si se pierde, el usuario de teclado no sabe dónde está.
+- No uses `font-size` menor a 16 px en body ni textos secundarios por debajo de 12-13 px.
+- En modo oscuro, revisá la jerarquía otra vez: el contraste cambia.
+- El orden visual debe coincidir con el orden del DOM.
+
 ## Referencias
 
 - [Niveles y ejemplos CSS](references/niveles.md)
+- [Fuentes y estándares](references/fuentes.md)

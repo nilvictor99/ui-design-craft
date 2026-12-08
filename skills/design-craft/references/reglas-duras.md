@@ -1,80 +1,49 @@
-# Reglas duras verificables
+# Reglas duras
 
-Cada regla incluye cómo detectarla y cómo corregirla.
+Estas reglas no son preferencias. Si una se rompe, hay que justificarlo por escrito y verificar que no introduce un problema mayor.
 
-## 1. Texto multilínea alineado a la izquierda
+## Composición
 
-**Detectar:** `text-align: center` en párrafos, nombres, descripciones o cualquier bloque con ancho que permita dos líneas. También `text-center` en utilidades.
+1. **Eje izquierdo.** El texto que puede envolver se alinea a la izquierda. El centrado se reserva para fragmentos de una línea.
+2. **Grupos por proximidad.** Lo que se lee junto está más cerca entre sí que de lo que no pertenece al grupo.
+3. **Una decisión principal.** Cada pantalla tiene una acción o un dato protagonista. Si todo compite, nada destaca.
+4. **Dos ventajas.** El protagonista se separa con al menos dos de estas tres: tamaño, peso, contraste.
+5. **Aire intencional.** El espacio se construye con una escala documentada; no con valores mágicos.
 
-**Corregir:** `text-align: left` y un ancho máximo legible. Si el bloque está centrado en la página, el contenedor puede seguir centrado; el texto no.
+## Color y tipografía
 
-**Falla si:** el nombre del producto puede ocupar dos líneas y está centrado.
+6. **Base desaturada.** El 60 % del área es base, el 30 % superficie y el 10 % acento. La superficie se separa por luminosidad.
+7. **Un acento.** El color saturado señala interacción o énfasis; no decora fondos grandes.
+8. **Dos familias como máximo.** La segunda solo para display o logo.
+9. **Sentence case.** Labels, botones, badges y subtítulos en español no usan Title Case ni mayúsculas sostenidas.
+10. **Números estables.** Precios y datos numéricos usan `font-variant-numeric: tabular-nums`.
 
-## 2. Centrado solo para una línea
+## Accesibilidad
 
-**Detectar:** badges, botones, títulos cortos, precios aislados. Si el contenido puede envolver, no es candidato.
+11. **Contraste AA.** Texto normal ≥ 4.5:1; texto grande ≥ 3:1; componentes y gráficos ≥ 3:1.
+12. **Teclado.** Todo control es alcanzable y operable con teclado, en un orden lógico.
+13. **Foco visible.** El indicador de foco se ve y no queda oculto por contenido pegajoso.
+14. **Nombre accesible.** Todo control tiene nombre, rol y valor; los íconos solos llevan `aria-label` o texto visible.
+15. **Labels persistentes.** El placeholder no reemplaza al label. El error se asocia al campo.
+16. **Objetivo táctil.** Mínimo 24×24 CSS px; recomendado 44×44.
+17. **Sin color como único canal.** Estado, error o énfasis se acompañan de texto o forma.
+18. **Reflow.** La interfaz funciona a 320 CSS px de ancho y con zoom 400 %, sin scroll horizontal.
+19. **Movimiento seguro.** `prefers-reduced-motion` desactiva o reduce animaciones no esenciales.
 
-**Corregir:** dejarlo centrado solo cuando el texto es fijo y cabe en una línea en todos los breakpoints.
+## Performance y contenido
 
-## 3. Agrupación semántica
+20. **Sin saltos.** Imágenes y embeds reservan espacio con `width`/`height` o `aspect-ratio`.
+21. **Carga diferida.** Lo que está bajo el pliegue usa `loading="lazy"`; la imagen LCP no se difiere.
+22. **Contenido real.** Los estados vacíos, de error y de carga se diseñan con texto real, no con “Lorem ipsum”.
+23. **Error explicado.** El mensaje dice qué pasó y cómo corregirlo, sin culpar al usuario.
+24. **Una acción por botón.** El label describe el resultado: “Añadir al carrito”, no “Enviar”.
 
-**Detectar:** nombre y categoría separados por el mismo gap que nombre y precio; precio y cuotas con distinta separación que el resto.
+## Verificación
 
-**Corregir:** definir grupos y aplicar gaps internos menores que los externos.
-
-```text
-grupo 1: nombre + categoría      gap 4
-grupo 2: precio + cuotas         gap 4
-entre grupos                     gap 12
-antes del CTA                     gap 24
-```
-
-## 4. Distancias jerárquicas
-
-**Regla:** `gap interno < gap entre grupos < gap al CTA`.
-
-**Falla si:** el botón está más cerca del precio que las cuotas del precio.
-
-## 5. Precio con dos ventajas
-
-**Detectar:** comparar tamaño, peso y contraste del precio contra el nombre y las cuotas.
-
-**Corregir:** subir tamaño y peso, o tamaño y contraste. Nunca solo color de acento.
-
-## 6. Letra chica fuera de la tarjeta
-
-**Detectar:** términos, condiciones, especificaciones, envíos o descripciones de más de una línea dentro del componente.
-
-**Corregir:** mover a la página de detalle y dejar un enlace discreto si es indispensable.
-
-## 7. Paleta por capas
-
-**Detectar:** fondos de tarjeta o sección saturados; acento repetido en textos, bordes, fondos y botones.
-
-**Corregir:** base y superficies con luminosidad; acento solo en interacción y énfasis. Proporción 60-30-10.
-
-## 8. Máximo dos tipografías
-
-**Detectar:** contar familias en el CSS o en el design system.
-
-**Corregir:** una familia para UI con pesos; una display solo para H1 o logo.
-
-## 9. Sentence case en español
-
-**Detectar:** labels, badges o subtítulos con cada palabra en mayúscula.
-
-**Corregir:** primera letra mayúscula, resto minúscula, salvo siglas.
-
-## 10. Tarjeta mínima
-
-**Detectar:** contar elementos. Si hay más de: imagen, nombre, categoría, precio, cuotas, dos badges y botón, hay ruido.
-
-**Corregir:** eliminar todo lo que no cambie la decisión de compra.
-
-## Prueba final
-
-1. **Ojos entrecerrados:** ¿el precio es lo primero?
-2. **Escala de grises:** ¿la jerarquía sobrevive sin color?
-3. **Regla del borde:** ¿todo el texto comparte el mismo borde izquierdo?
-4. **Regla del grupo:** ¿se entiende qué va con qué sin leer?
-5. **Regla del acento:** ¿el color fuerte aparece en menos del 10 % del área?
+- Prueba de ojos entrecerrados: el protagonista aparece primero.
+- Prueba de grises: la jerarquía sobrevive sin color.
+- Prueba de proximidad: se entiende qué va con qué sin leer.
+- Prueba de 320 px y zoom 400 %.
+- Prueba de teclado: Tab, Shift+Tab, Enter, Espacio, Escape.
+- Prueba de lector de pantalla en el flujo principal.
+- Prueba de red lenta: no hay saltos ni bloqueos.

@@ -2,66 +2,76 @@
 
 ## Resumen ejecutivo
 
-Convertir las siete guías de diseño de `f.txt` en una colección de skills instalable para agentes de IA, con reglas verificables, ejemplos antes/después y un sistema de auditoría. El objetivo es mejorar dos resultados concretos:
+Convertir las siete guías de diseño de `docs/fuente.txt` en una colección de **21 skills instalables** para agentes de IA, con reglas verificables, ejemplos antes/después, estándares actuales y un sistema de auditoría. El objetivo es mejorar dos resultados concretos:
 
 1. **Rendimiento de diseño:** que las interfaces se construyan bien desde el primer intento y que las auditorías detecten problemas con evidencia.
 2. **Posicionamiento:** que la disciplina visual —consistencia, jerarquía, contención— comunique calidad y diferencie la marca, en lugar de competir por saturación.
 
+La v2 amplía el alcance de la v1 (craft visual) añadiendo: **accesibilidad WCAG 2.2 AA, responsive, design tokens, temas, imágenes y performance, formularios, navegación, ficha de producto, checkout, movimiento, contenido, investigación y métricas**.
+
+---
+
 ## Problema
 
-Las guías existen como texto lineal. Un agente puede leerlas, pero no tiene un flujo obligatorio, criterios de aceptación ni ejemplos que le impidan volver a los defaults: texto centrado, spacing arbitrario, precios que no destacan, fondos saturados y tarjetas sobrecargadas.
+Las guías existen como texto lineal (`docs/fuente.txt`). Un agente puede leerlas, pero no tiene:
+- Un flujo obligatorio de aplicación
+- Criterios de aceptación binarios
+- Ejemplos que le impidan volver a los defaults: texto centrado, spacing arbitrario, precios que no destacan, fondos saturados y tarjetas sobrecargadas
+
+La v1 resolvía el craft visual. La v2 resuelve además los problemas que aparecen cuando la interfaz se lleva a producción.
+
+---
 
 ## Objetivos
 
-- **O1.** Empaquetar el conocimiento en skills autocontenidos y descubribles.
-- **O2.** Convertir cada regla en un chequeo binario o en una decisión con justificación.
-- **O3.** Proveer ejemplos que muestren el antiejemplo y el fix, no solo el resultado final.
-- **O4.** Medir la mejora con una rúbrica reproducible antes/después.
-- **O5.** Dejar el proyecto listo para instalarse con `npx skills add` y para contribuir.
+| ID | Objetivo | Criterio de aceptación |
+|---|---|---|
+| O1 | Empaquetar el conocimiento en skills autocontenidos y descubribles | `npx skills add . --list` detecta 21 skills |
+| O2 | Convertir cada regla en chequeo binario o decisión con justificación | Checklist imprimible con 140+ checks |
+| O3 | Proveer ejemplos que muestren antiejemplo + fix, no solo resultado final | `examples/tarjeta-antes-despues.html` renderizable |
+| O4 | Medir la mejora con rúbrica reproducible antes/después | Puntaje 0-14 + gates bloqueantes |
+| O5 | Alinear con estándares actuales | WCAG 2.2 AA, Core Web Vitals, DTCG Format 2025.10 |
+| O6 | Dejar el proyecto listo para instalar y contribuir | CI pasa, `npm run validate` sin errores |
+
+---
 
 ## Audiencia
 
-- Agentes de IA que generan o revisan UI.
-- Diseñadores y desarrolladores front-end que usan agentes.
-- Equipos con catálogos, landings o e-commerce que necesitan consistencia sin un design system completo.
+- Agentes de IA que generan o revisan UI
+- Diseñadores y desarrolladores front-end que usan agentes
+- Equipos con catálogos, landings, e-commerce o dashboards que necesitan consistencia sin un design system completo
+- Equipos que deben cumplir accesibilidad o mejorar performance sin perder calidad visual
 
-## Alcance
+---
 
-**Dentro:**
+## Alcance v2
 
-- Tarjetas de producto y listados.
-- Alineación, centrado, espaciado, agrupación y jerarquía.
-- Color, saturación, superficies y tipografía.
-- Auditoría con severidades y rúbrica.
-- Posicionamiento visual y percepción de calidad.
-- Ejemplos HTML/CSS y prompts.
+### Dentro (21 skills)
 
-**Fuera:**
+| Categoría | Skills |
+|---|---|
+| **Núcleo** | `design-craft`, `design-critique`, `design-positioning` |
+| **Craft visual** | `product-card-design`, `alignment-and-centering`, `spacing-and-grouping`, `visual-hierarchy`, `color-and-saturation`, `typography-spanish` |
+| **Producción y flujos** | `accessibility-wcag`, `responsive-layout`, `design-tokens`, `dark-mode-and-theming`, `imagery-and-media`, `forms-and-validation`, `navigation-and-search`, `product-detail-page`, `cart-and-checkout`, `motion-and-feedback`, `content-and-microcopy`, `design-research-and-metrics` |
 
-- SEO técnico, contenidos y palabras clave.
-- Design systems completos con tokens de marca.
-- Investigación de usuarios y tests de usabilidad formales.
-- Implementación específica de un framework (React, Vue, etc.).
+### Fuera
 
-## Mapa de skills
+- SEO técnico, contenidos y palabras clave
+- Implementación específica de un framework (React, Vue, etc.)
+- Pasarela de pago y backend de checkout
+- Certificación legal de accesibilidad
+- Investigación de mercado profunda o branding completo
+- Analítica de negocio completa
 
-| Skill | Responsabilidad | Entrada típica |
-|---|---|---|
-| `design-craft` | Enrutar y aplicar reglas duras | "Mejorá esta UI" |
-| `product-card-design` | Anatomía y contenido de la tarjeta | "Rediseñá esta card" |
-| `alignment-and-centering` | Ejes y texto multilínea | "Está todo centrado" |
-| `spacing-and-grouping` | Proximidad y escala | "Se ve desordenado" |
-| `visual-hierarchy` | Peso, tamaño y contraste | "El precio no destaca" |
-| `color-and-saturation` | Paleta por capas | "La paleta grita" |
-| `typography-spanish` | Familias, roles y sentence case | "Hay tres fuentes" |
-| `design-critique` | Auditoría integral | "Revisá esta pantalla" |
-| `design-positioning` | Calidad percibida y diferenciación | "Quiero verme premium" |
+---
 
 ## Modelo de calidad
 
-Rúbrica de 7 áreas, 0-2 puntos por área (máximo 14):
+### Rúbrica de craft (0-14)
 
-| Área | 0 | 1 | 2 |
+7 áreas, 0-2 puntos por área:
+
+| Área | 0 (Mal) | 1 (Regular) | 2 (Bien) |
 |---|---|---|---|
 | Alineación | Texto multilínea centrado | Mixto | Todo a la izquierda con ejes claros |
 | Agrupación | Sin lógica de proximidad | Parcial | Grupos claros y distancias jerárquicas |
@@ -71,79 +81,114 @@ Rúbrica de 7 áreas, 0-2 puntos por área (máximo 14):
 | Contenido | Tarjeta sobrecargada | Contenido mínimo con ruido | Solo lo necesario para decidir |
 | Posicionamiento | Ruido y contradicción de marca | Correcto pero genérico | Una idea clara, un acento, disciplina |
 
-**Lectura:** 12-14 listo; 9-11 ajustes; 5-8 rehacer; 0-4 no publicar.
+**Lectura:** 12-14 listo · 9-11 ajustes · 5-8 rehacer · 0-4 no publicar
 
-## Fases
+### Gates bloqueantes
+
+| Gate | Bloquea si... |
+|---|---|
+| **Accesibilidad** | Flujo principal no operable con teclado; contraste < AA; labels ausentes; foco invisible; 320 px roto |
+| **Performance** | LCP > 4 s, INP > 500 ms o CLS > 0.25 en field data |
+| **Contenido** | Precio, envío o CTA ausentes o contradictorios |
+| **Confianza** | Costos ocultos, cobro sin confirmación o dark patterns |
+
+> Un gate bloqueante se resuelve **antes** de discutir pulido.
+
+---
+
+## Fases de ejecución
 
 ### Fase 0 — Fundaciones (1 día)
-
-- Definir fuente de verdad (`docs/guia-completa.md`).
-- Acordar idioma, tono y formato de skill.
-- Crear estructura del repo y validador.
-
-**Aceptación:** `npm run validate` pasa y `npx skills add . --list` detecta los 9 skills.
+- [ ] Definir fuente de verdad (`docs/guia-completa.md`)
+- [ ] Acordar idioma, tono y formato de skill
+- [ ] Crear estructura del repo y validador (`scripts/validate-skills.mjs`)
+- **Aceptación:** `npm run validate` pasa y `npx skills add . --list` detecta los skills
 
 ### Fase 1 — Skills núcleo (2-3 días)
+- [ ] `design-craft` (enrutador + reglas duras)
+- [ ] `design-critique` (auditoría con severidades, rúbrica, gates)
+- [ ] `product-card-design` (anatomía y contenido)
+- [ ] Referencias y reglas duras compartidas (`design-craft/references/reglas-duras.md`)
+- **Aceptación:** Una tarjeta de ejemplo se audita y corrige usando solo estos 3 skills
 
-- `design-craft`, `design-critique`, `product-card-design`.
-- Referencias y reglas duras compartidas.
+### Fase 2 — Skills de craft visual (3-4 días)
+- [ ] `alignment-and-centering`
+- [ ] `spacing-and-grouping`
+- [ ] `visual-hierarchy`
+- [ ] `color-and-saturation`
+- [ ] `typography-spanish`
+- [ ] Cada uno con antiejemplo, fix y checklist propia
+- **Aceptación:** Cada skill resuelve su tema sin depender de otro; sin enlaces fuera de su carpeta
 
-**Aceptación:** una tarjeta de ejemplo se audita y se corrige usando solo estos skills.
+### Fase 3 — Producción y flujos completos (5-7 días)
+- [ ] `accessibility-wcag`
+- [ ] `responsive-layout`
+- [ ] `design-tokens`
+- [ ] `dark-mode-and-theming`
+- [ ] `imagery-and-media`
+- [ ] `forms-and-validation`
+- [ ] `navigation-and-search`
+- [ ] `product-detail-page`
+- [ ] `cart-and-checkout`
+- [ ] `motion-and-feedback`
+- [ ] `content-and-microcopy`
+- [ ] `design-research-and-metrics`
+- [ ] Biblioteca de fuentes (`docs/biblioteca-fuentes.md`) y estándares (`docs/estandares-actuales.md`)
+- **Aceptación:** Cada skill nuevo tiene SKILL.md, ≥1 referencia propia, `references/fuentes.md` y checklist
 
-### Fase 2 — Skills especializados (3-4 días)
-
-- Alineación, espaciado, jerarquía, color, tipografía.
-- Cada uno con antiejemplo, fix y checklist propia.
-
-**Aceptación:** cada skill resuelve su tema sin depender de otro; sin enlaces fuera de su carpeta.
-
-### Fase 3 — Ejemplos y posicionamiento (2 días)
-
-- Página antes/después renderizable.
-- Auditoría de ejemplo y prompts.
-- `design-positioning`.
-
-**Aceptación:** el ejemplo bueno cumple el checklist completo; el malo falla en al menos 6 ítems.
-
-### Fase 4 — Medición (1 semana, en un proyecto real)
-
-- Línea base: auditar 20 tarjetas existentes.
-- Aplicar fixes.
-- Reauditar con la misma rúbrica.
-
-**Aceptación:** mejora documentada del puntaje y del tiempo hasta el precio.
+### Fase 4 — Medición en proyecto real (1 semana)
+- [ ] Línea base: auditar 20 tarjetas y un flujo de compra
+- [ ] Aplicar fixes con los skills
+- [ ] Reauditar con la misma rúbrica y gates
+- [ ] Medir CWV y accesibilidad
+- **Aceptación:** Mejora documentada del puntaje, del tiempo hasta el precio y de los gates
 
 ### Fase 5 — Publicación y gobernanza (continuo)
+- [ ] README, licencia, CI, versionado SemVer
+- [ ] Instalación global y uso en proyectos
+- [ ] Revisión trimestral de reglas y semestral de fuentes
 
-- README, licencia, CI, versionado.
-- Instalación global y uso en proyectos.
-- Revisión trimestral de reglas.
+---
 
 ## KPIs
 
-**Leading (se miden en días):**
+### Leading (se miden en días — señal temprana)
 
-- Puntaje de rúbrica (0-14) por pantalla o lote de tarjetas.
-- Porcentaje de tarjetas sin texto multilínea centrado.
-- Consistencia de espaciado: % de valores que son múltiplos de la unidad base.
-- Tiempo hasta el precio: segundos hasta encontrar el precio en una tarjeta.
-- Claridad del CTA: ¿se identifica en menos de 2 segundos?
+| KPI | Meta |
+|---|---|
+| Puntaje de rúbrica (0-14) por pantalla/lote | ≥ 12 |
+| % tarjetas sin texto multilínea centrado | 100% |
+| Consistencia de espaciado (% múltiplos de unidad base) | ≥ 95% |
+| Tiempo hasta el precio (segundos) | ≤ 2 s |
+| Claridad del CTA (identificación en < 2 s) | Sí/No binario |
+| Errores de formulario por campo | 0 |
+| Cobertura de tokens (% componentes sin hex/px crudos) | ≥ 90% |
+| Hallazgos de accesibilidad por release | 0 críticos |
 
-**Lagging (se miden en semanas; requieren A/B o analítica):**
+### Lagging (se miden en semanas — requieren A/B o analítica)
 
-- Tasa de conversión del listado y de la ficha.
-- CTR del CTA de tarjeta.
-- Rebote y profundidad de scroll en la sección de productos.
-- Ticket promedio, si el posicionamiento premium lo justifica.
+- Tasa de conversión del listado y de la ficha
+- Abandono por paso del checkout
+- CTR del CTA de tarjeta
+- Rebote y profundidad de scroll
+- Ticket promedio
+- CSAT / NPS
 
-**Regla:** no atribuir conversión al rediseño sin un A/B test o una comparación antes/después con muestra suficiente. Los KPIs leading son la señal temprana.
+> **Regla:** No atribuir conversión al rediseño sin un A/B test o comparación antes/después con muestra suficiente. Los KPIs leading son la señal temprana.
+
+---
 
 ## Gobernanza
 
-- **Fuente de verdad:** `docs/guia-completa.md`. Un cambio de regla se refleja en el skill correspondiente y en el checklist.
-- **Versionado:** SemVer. Cambios de regla = minor; correcciones = patch; cambio incompatible de flujo = major.
-- **Contribución:** nueva skill solo si cubre un tema no solapado y tiene antiejemplo, fix y validación.
-- **Revisión:** trimestral, con foco en reglas que generen falsos positivos.
+| Aspecto | Regla |
+|---|---|
+| **Fuente de verdad** | `docs/guia-completa.md`. Un cambio de regla se refleja en el skill correspondiente y en el checklist |
+| **Estándares** | `docs/estandares-actuales.md` y `docs/biblioteca-fuentes.md` |
+| **Versionado** | SemVer. Cambio de regla = minor; corrección = patch; cambio incompatible de flujo = major |
+| **Contribución** | Nueva skill solo si cubre tema no solapado y tiene antiejemplo, fix y validación |
+| **Revisión** | Trimestral de reglas; semestral de fuentes y estándares |
+
+---
 
 ## Riesgos y mitigación
 
@@ -153,19 +198,32 @@ Rúbrica de 7 áreas, 0-2 puntos por área (máximo 14):
 | Reglas rígidas que rompen marcas | Excepciones explícitas y criterio de "una línea" |
 | Ejemplos que envejecen | Ejemplo renderizable y revisión trimestral |
 | Métricas vanity | KPIs leading + A/B para lagging |
-| Deriva de formato | Validador en CI |
+| Deriva de formato | Validador en CI (`npm run validate`) |
+| Fuentes desactualizadas | Biblioteca con fecha y revisión semestral |
+| Accesibilidad como checkbox | Gates bloqueantes y pruebas manuales |
+| Performance de laboratorio | Field data como decisión |
+
+---
 
 ## Primeros 30 / 60 / 90 días
 
-- **30:** repo validado, skills núcleo usados en una pantalla real, línea base medida.
-- **60:** los 9 skills publicados, ejemplo antes/después, guía de instalación, primer ciclo de fixes.
-- **90:** reauditoría con mejora documentada, decisión sobre A/B, revisión de reglas y roadmap v1.1.
+| Horizonte | Entregable |
+|---|---|
+| **30 días** | Repo validado, skills núcleo usados en una pantalla real, línea base medida |
+| **60 días** | 21 skills publicados, ejemplos, guía de instalación, primer ciclo de fixes |
+| **90 días** | Reauditoría con mejora documentada, decisión sobre A/B, revisión de reglas y roadmap v2.1 |
 
-## Definición de terminado
+---
 
-- [ ] `npm run validate` pasa sin errores.
-- [ ] `npx skills add . --list` muestra los 9 skills con descripciones.
-- [ ] Cada skill tiene frontmatter, flujo, reglas duras y al menos una referencia.
-- [ ] El ejemplo bueno pasa el checklist; el malo falla en 6+ ítems.
-- [ ] La rúbrica se aplicó a un caso real con antes/después.
-- [ ] README explica instalación, uso y estructura.
+## Definición de terminado (DoD)
+
+- [ ] `npm run validate` pasa sin errores
+- [ ] `npx skills add . --list` muestra los 21 skills con descripciones
+- [ ] Cada skill tiene frontmatter (`name`, `description`, `metadata`), flujo, reglas y ≥1 referencia
+- [ ] Cada skill tiene `references/fuentes.md`
+- [ ] El ejemplo bueno pasa el checklist; el malo falla en 6+ ítems
+- [ ] La rúbrica se aplicó a un caso real con antes/después
+- [ ] README explica instalación, uso, estructura y fuentes
+- [ ] CI (GitHub Actions) ejecuta validación en cada PR
+- [ ] `.gitignore` configurado
+- [ ] `CONTRIBUTING.md` con guía de contribución

@@ -8,7 +8,7 @@ description: >-
   de texto, contenedor centrado.
 metadata:
   author: ui-design-craft
-  version: "1.0.0"
+  version: "2.0.0"
   language: es
 ---
 
@@ -82,6 +82,15 @@ Mal:                    Bien:
 5. **Revisá** contenedores centrados: el contenedor puede seguir centrado; el texto no.
 6. **Verificá** en móvil, donde todo envuelve más.
 
+## Responsive y propiedades lógicas
+
+- Usá `margin-inline`, `padding-inline`, `inset-inline` en lugar de `left/right` para soportar RTL.
+- En flex/grid, `min-width: 0` evita que un texto largo desborde y rompa el eje.
+- El centrado de un contenedor con `margin-inline: auto` es correcto; el texto interior sigue a la izquierda.
+- En móvil, revisá que el wrap no convierta un título de una línea en un bloque centrado.
+- No uses `text-align: justify`: crea ríos y rompe la lectura en pantallas angostas.
+
 ## Referencias
 
 - [Patrones y fixes CSS](references/patrones.md)
+- [Fuentes y estándares](references/fuentes.md)

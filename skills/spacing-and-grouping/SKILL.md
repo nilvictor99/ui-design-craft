@@ -8,7 +8,7 @@ description: >-
   margen, ritmo vertical, se ve desordenado.
 metadata:
   author: ui-design-craft
-  version: "1.0.0"
+  version: "2.0.0"
   language: es
 ---
 
@@ -77,6 +77,16 @@ Esta desigualdad es la que hace que el ojo entienda la estructura sin leer.
 
 Mirá la interfaz a un metro de distancia. Si no podés agrupar mentalmente los elementos sin leer, las distancias no están haciendo su trabajo.
 
+## Espaciado fluido y responsive
+
+- Definí la escala en `rem` para que respete el zoom y el tamaño de texto del sistema.
+- Usá `gap` en flex/grid antes que márgenes individuales; evita colapsos y valores duplicados.
+- Para secciones, `padding-block: clamp(2rem, 5vw, 5rem)` da ritmo sin media queries.
+- No reduzcas el espacio entre grupos para “que entre” en móvil: reorganizá el contenido.
+- El espacio táctil alrededor de un control también cuenta: 24 px mínimo entre objetivos.
+- En dark mode, el espaciado no cambia; la separación se refuerza con bordes o superficies.
+
 ## Referencias
 
 - [Escala y ejemplos de grupos](references/escala-y-grupos.md)
+- [Fuentes y estándares](references/fuentes.md)
