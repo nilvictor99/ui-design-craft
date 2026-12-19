@@ -39,21 +39,27 @@ Colección de skills para agentes de IA que diseñan, construyen y auditan inter
 
 ## Instalación
 
-Desde el ecosistema de skills:
+### Opción rápida (estilo plugin/caveman)
+
+```bash
+git clone <URL_DEL_REPO> ui-design-craft
+cd ui-design-craft
+sh install.sh
+```
+
+Eso copia las 22 skills a `~/.config/opencode/skill-libraries/ui-design-craft/`, crea el puntero `ui-design-craft-suite` y registra el vault en `~/.config/opencode/opencode.jsonc`. Puedes borrar el repo después.
+
+```bash
+sh install.sh --dry-run
+sh install.sh --uninstall
+```
+
+Uso: `@ui-design-craft-suite` (conjunto completo) o `@product-card-design`, `@accessibility-wcag`, etc. (específicas).
+
+### Desde el ecosistema de skills (npx)
 
 ```bash
 npx skills add <tu-usuario>/ui-design-craft -g -y
-```
-
-En local, desde este repo:
-
-```bash
-npx skills add ./ui-design-craft -g -y
-```
-
-Instalar solo un skill:
-
-```bash
 npx skills add ./ui-design-craft --skill design-critique -g -y
 ```
 
